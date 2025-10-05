@@ -1,0 +1,98 @@
+[
+  {
+    "code": "BALI7",
+    "name": "Bali Beaches Escape (7 nights)",
+    "length": 7,
+    "resort": "Seminyak",
+    "perPerson": {
+      "amount": 1899,
+      "currency": "USD"
+    },
+    "dates": {
+      "start": "2026-01-10",
+      "end": "2026-01-17"
+    },
+    "image": "/images/trips/bali.jpg",
+    "description": "Sun, surf, and spa time on Bali\u2019s most iconic beaches, with optional temple tours and Ubud day trips."
+  },
+  {
+    "code": "ICELAND5",
+    "name": "Iceland Northern Lights (5 nights)",
+    "length": 5,
+    "resort": "Reykjav\u00edk",
+    "perPerson": {
+      "amount": 1599,
+      "currency": "USD"
+    },
+    "dates": {
+      "start": "2025-12-05",
+      "end": "2025-12-10"
+    },
+    "image": "/images/trips/iceland.jpg",
+    "description": "Chase auroras, soak in geothermal lagoons, and explore waterfalls and black\u2011sand beaches."
+  },
+  {
+    "code": "TOKYO6",
+    "name": "Tokyo City Lights (6 nights)",
+    "length": 6,
+    "resort": "Shinjuku",
+    "perPerson": {
+      "amount": 2099,
+      "currency": "USD"
+    },
+    "dates": {
+      "start": "2026-03-15",
+      "end": "2026-03-21"
+    },
+    "image": "/images/trips/tokyo.jpg",
+    "description": "High\u2011energy neighborhoods, sushi classes, and day trips to Mt. Fuji or Nikko."
+  },
+  {
+    "code": "PARIS4",
+    "name": "Paris Getaway (4 nights)",
+    "length": 4,
+    "resort": "Left Bank",
+    "perPerson": {
+      "amount": 1399,
+      "currency": "USD"
+    },
+    "dates": {
+      "start": "2026-04-11",
+      "end": "2026-04-15"
+    },
+    "image": "/images/trips/paris.jpg",
+    "description": "Museums, caf\u00e9s, and river cruises with optional day trip to Versailles."
+  },
+  {
+    "code": "MAUI5",
+    "name": "Maui Adventure (5 nights)",
+    "length": 5,
+    "resort": "Kaanapali",
+    "perPerson": {
+      "amount": 1799,
+      "currency": "USD"
+    },
+    "dates": {
+      "start": "2026-02-01",
+      "end": "2026-02-06"
+    },
+    "image": "/images/trips/maui.jpg",
+    "description": "Snorkel Molokini, drive the Road to Hana, and relax on golden beaches."
+  },
+  {
+    "code": "CANCUN3",
+    "name": "Canc\u00fan Weekend (3 nights)",
+    "length": 3,
+    "resort": "Hotel Zone",
+    "perPerson": {
+      "amount": 799,
+      "currency": "USD"
+    },
+    "dates": {
+      "start": "2025-11-07",
+      "end": "2025-11-10"
+    },
+    "image": "/images/trips/cancun.jpg",
+    "description": "Quick beach recharge with optional Chich\u00e9n Itz\u00e1 day tour."
+  }
+]
