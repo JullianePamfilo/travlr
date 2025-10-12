@@ -1,0 +1,22 @@
+<div class="card h-100">
+  <img *ngIf="trip.image" [src]="trip.image" class="card-img-top" alt="{{trip.name}}">
+  <div class="card-body">
+    <h5 class="card-title">{{ trip.name }}</h5>
+    <p class="card-text">{{ trip.description }}</p>
+    <ul class="list-unstyled small">
+      <li><strong>Code:</strong> {{ trip.code }}</li>
+      <li><strong>Resort:</strong> {{ trip.resort }}</li>
+      <li><strong>Length:</strong> {{ trip.length }} nights</li>
+      <li><strong>Start:</strong> {{ trip.dates?.start | date }}</li>
+      <li><strong>End:</strong> {{ trip.dates?.end | date }}</li>
+      <li><strong>Per Person:</strong>
+        {{ trip.perPerson?.amount | number:'1.2-2' }} {{ trip.perPerson?.currency }}
+      </li>
+    </ul>
+    <div *ngIf="error" class="alert alert-danger py-1">{{ error }}</div>
+  </div>
+  <div class="card-footer d-flex gap-2">
+    <button class="btn btn-sm btn-outline-primary" (click)="edit()">Edit</button>
+    <button class="btn btn-sm btn-outline-danger ms-auto" [disabled]="busy" (click)="remove()">Delete</button>
+  </div>
+</div>

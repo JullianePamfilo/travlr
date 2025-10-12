@@ -1,16 +1,9 @@
-// app_api/routes/index.js
-// I organize and expose all API routes for the Travlr application.
-
 const express = require('express');
 const router = express.Router();
-
-// I import the trip controller functions so I can route API calls to them.
-const { listTrips, getTripByCode } = require('../controllers/trips');
-
-// I handle requests to get all trips.
-router.get('/trips', listTrips);
-
-// I handle requests to get a specific trip by its code.
-router.get('/trips/:code', getTripByCode);
-
+const tripsCtrl = require('../controllers/trips');
+router.get('/trips', tripsCtrl.list);
+router.get('/trips/:tripid', tripsCtrl.readOne);
+router.post('/trips', tripsCtrl.create);
+router.put('/trips/:tripid', tripsCtrl.update);
+router.delete('/trips/:tripid', tripsCtrl.remove);
 module.exports = router;

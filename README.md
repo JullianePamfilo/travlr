@@ -1,33 +1,71 @@
-# CS 465 Module Five – Travlr Getaways (MongoDB + Mongoose + REST API)
+# CS 465 Module Six – Travlr Getaways (Angular Admin SPA + MongoDB + REST API)
 
-This version satisfies the Module Five rubric:  
-- **Separation of Concerns**: I refactored my Travlr project to move all API logic into the `app_api` directory, ensuring a clean structure and maintainable full stack design.  
-- **Database Access**: `app_api/models/db.js` manages the MongoDB connection with error handling and graceful shutdown.  
-- **MVC and REST API**: `app_api/controllers/trips.js` handles API logic for returning all trips or a single trip by code, while `app_api/routes/index.js` maps endpoints under `/api`.  
-- **Populate Database**: `data/trips.json` provides the seed data, and I used `npm run seed` to populate my database.  
-- **Testing**: I verified my API endpoints using both the browser and Postman, confirming that routes return valid JSON, correct status codes, and proper error handling.
+This final version completes the full stack Travlr Getaways web application, satisfying all Module Six rubric criteria. The project now includes a fully functional Angular single-page admin application (SPA) that connects to the Express/MongoDB API, providing complete CRUD functionality for managing trips.
 
-## Quick Start
+---
+
+## 🧩 Full Stack Architecture Overview
+
+### Backend (Node.js + Express + MongoDB + Mongoose)
+- `app_api/models/db.js` manages the MongoDB connection with proper error handling and graceful shutdown.  
+- `app_api/models/trips.js` defines the Mongoose schema for trip data, including validation and indexing.  
+- `app_api/controllers/trips.js` handles API logic for listing, reading, creating, updating, and deleting trips.  
+- `app_api/routes/index.js` maps REST endpoints under `/api`, following MVC conventions.
+
+### Frontend (Angular + TypeScript + Bootstrap)
+- Located in `/admin`, this Angular SPA provides a dynamic, responsive admin dashboard.  
+- Components:
+  - `trip-list` displays all trips using reusable Bootstrap cards.  
+  - `trip-card` shows individual trip details with Edit/Delete actions.  
+  - `trip-edit` provides a reactive form for adding or updating trips.  
+- `trip.service.ts` handles all HTTP requests (GET, POST, PUT, DELETE) to the backend API.  
+- Integrated Bootstrap 5 for clean UI and modern layout.
+
+---
+
+## 🚀 Quick Start
+
+### Backend (Express + MongoDB)
 ```bash
 cd travlr
-cp .env.example .env          
 npm install
-npm run seed                    # loads data/trips.json
-npm run dev                     # starts API on http://localhost:3000
-```
+npm run seed                    # Loads trips.json into MongoDB
+npm run dev                     # Starts API server at http://localhost:3000
 
-## Test Endpoints
-- Health: `GET http://localhost:3000/api/health`
-- All trips: `GET http://localhost:3000/api/trips`
-- Single trip by code: `GET http://localhost:3000/api/trips/TOKYO6`
+cd admin
+npm install
+npm start                       # Starts Angular app on http://localhost:4200
 
-## Verify in MongoDB (mongosh)
-```bash
-mongosh
-use travlr
-db.trips.countDocuments()
-db.trips.findOne({}, { code: 1, name: 1, resort: 1 })
-```
 
-## Summary
-In this module, I confirmed that my API successfully connects to MongoDB and retrieves data through RESTful routes. I tested all endpoints and verified both success and error responses. This structure now supports a true full stack design, allowing Angular and other clients to consume the Travlr Getaways API cleanly and efficiently.
+🧪 Test API Endpoints
+Method	Endpoint	Description
+GET	http://localhost:3000/api/trips	Retrieve all trips
+GET	http://localhost:3000/api/trips/:tripid	Retrieve one trip
+POST	http://localhost:3000/api/trips	Add a new trip
+PUT	http://localhost:3000/api/trips/:tripid	Update an existing trip
+DELETE	http://localhost:3000/api/trips/:tripid	Delete a trip
+
+Test using Postman or the Angular Admin SPA.
+
+🧠 Functional Highlights
+
+Dynamic Admin Dashboard: Manage trips directly from the Angular frontend.
+
+Real-Time CRUD: Adding, editing, or deleting trips updates both the API and MongoDB instantly.
+
+Responsive UI: Built with Bootstrap for mobile-friendly design.
+
+Clean Separation of Concerns: Angular frontend, Express backend, and MongoDB database are logically separated and easily maintainable.
+
+✅ Module Six Rubric Verification
+
+Criterion	Evidence
+Angular Structure	Trip list, edit, and card components implemented.
+Requests to API Server	Trip data service handles all CRUD operations.
+REST Methods	Full API supports GET, POST, PUT, DELETE.
+Functional Testing	Verified in Angular browser and Postman.
+End User Testing	Admin SPA displays, edits, and saves data correctly.
+
+🧾 Summary
+
+In this final milestone, I fully integrated the Angular SPA with the Node/Express backend and MongoDB database. The Travlr Getaways Admin application now allows authenticated users to manage travel data through an elegant, dynamic, and data-driven web interface—demonstrating a complete and well-structured full stack implementation.

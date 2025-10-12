@@ -1,7 +1,7 @@
 {
   "name": "travlr",
   "version": "1.0.0",
-  "description": "CS 465 Module Four \u2013 Travlr Getaways API + MongoDB (Mongoose)",
+  "description": "CS 465 Module Four – Travlr Getaways API + MongoDB (Mongoose)",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
@@ -9,11 +9,12 @@
     "seed": "node data/seed.js"
   },
   "dependencies": {
+    "@angular/cli": "^20.3.5",
+    "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
     "mongoose": "^8.6.1",
-    "morgan": "^1.10.0",
-    "cors": "^2.8.5"
+    "morgan": "^1.10.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.4"

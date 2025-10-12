@@ -11,6 +11,9 @@ require('dotenv').config();
 // I establish the MongoDB connection before starting the server.
 require('./app_api/models/db');
 
+// I load all Mongoose models so controllers can use them.
+require('./app_api/models/trips');   // ✅ Add this line to register the "trips" schema
+
 // I load the API routes from app_api/routes/index.js
 const apiRoutes = require('./app_api/routes');
 

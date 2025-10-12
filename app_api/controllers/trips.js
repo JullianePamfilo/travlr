@@ -1,56 +1,82 @@
 // app_api/controllers/trips.js
-// I manage how trip data is retrieved and returned for the Travlr API.
+// I handle all CRUD (Create, Read, Update, Delete) operations for the trips collection in MongoDB.
 
-const Trip = require('../models/trips');
+const mongoose = require('mongoose');
+const Trip = mongoose.model('trips'); // I use the 'trips' model that was registered in models/trips.js
 
-// I handle requests to get the full list of trips.
-// When someone hits /api/trips, I’ll query MongoDB using Mongoose
-// and send back a JSON array containing all the trips in the collection.
-const listTrips = async (req, res) => {
+// I list all trips in the database
+const list = async (req, res) => {
   try {
-    // I use .lean() for efficiency since I only need plain JS objects.
-    const trips = await Trip.find().lean();
-    console.log(`I found ${trips.length} trips in the database.`);
-    res.status(200).json({
-      message: 'Here’s the full list of trips I found.',
-      count: trips.length,
-      data: trips,
-    });
+    const trips = await Trip.find({}).sort({ start: 1 }).exec();
+    res.status(200).json(trips);
   } catch (err) {
-    console.error('I ran into an error while listing trips:', err.message);
-    res.status(500).json({
-      message: 'I couldn’t retrieve the list of trips right now. Please try again later.',
-      error: err.message,
-    });
+    console.error('Error fetching trips:', err);
+    res.status(500).json({ message: 'Error fetching trips', error: err.message });
   }
 };
 
-// I handle requests to get a single trip by its unique code (e.g., /api/trips/TOKYO06).
-// I’ll look it up in the database using that code and return it as JSON.
-const getTripByCode = async (req, res) => {
+// I return one specific trip based on its MongoDB _id
+const readOne = async (req, res) => {
   try {
-    const code = (req.params.code || '').toUpperCase().trim();
-    console.log(`I’m searching for the trip with code: ${code}`);
-    const trip = await Trip.findOne({ code }).lean();
+    const trip = await Trip.findById(req.params.tripid).exec();
+    if (!trip) {
+      return res.status(404).json({ message: 'Trip not found' });
+    }
+    res.status(200).json(trip);
+  } catch (err) {
+    console.error('Error reading trip:', err);
+    res.status(400).json({ message: 'Invalid trip ID', error: err.message });
+  }
+};
+
+// I create a brand new trip record in the database
+const create = async (req, res) => {
+  try {
+    const trip = await Trip.create(req.body);
+    console.log('Trip successfully created:', trip);
+    res.status(201).json(trip);
+  } catch (err) {
+    console.error('Error creating trip:', err);
+    res.status(400).json({ message: 'Create failed', error: err.message });
+  }
+};
+
+// I update an existing trip by its ID
+const update = async (req, res) => {
+  try {
+    const trip = await Trip.findByIdAndUpdate(req.params.tripid, req.body, {
+      new: true,
+      runValidators: true,
+    }).exec();
 
     if (!trip) {
-      console.warn(`I couldn’t find any trip with the code: ${code}`);
-      return res.status(404).json({ message: `Sorry, I couldn’t find a trip with the code ${code}.` });
+      return res.status(404).json({ message: 'Trip not found' });
     }
 
-    console.log(`I found the trip: ${trip.name}`);
-    res.status(200).json({
-      message: `Here’s the trip you asked for (${code}).`,
-      data: trip,
-    });
+    console.log('Trip successfully updated:', trip);
+    res.status(200).json(trip);
   } catch (err) {
-    console.error('I ran into an error while fetching a specific trip:', err.message);
-    res.status(500).json({
-      message: 'I couldn’t retrieve that trip right now. Please try again later.',
-      error: err.message,
-    });
+    console.error('Error updating trip:', err);
+    res.status(400).json({ message: 'Update failed', error: err.message });
   }
 };
 
-// I export both functions so the router can call them.
-module.exports = { listTrips, getTripByCode };
+// I delete a trip from the database by its ID
+const remove = async (req, res) => {
+  try {
+    const deleted = await Trip.findByIdAndDelete(req.params.tripid).exec();
+
+    if (!deleted) {
+      return res.status(404).json({ message: 'Trip not found' });
+    }
+
+    console.log('Trip successfully deleted:', deleted);
+    res.status(200).json({ message: 'Deleted' });
+  } catch (err) {
+    console.error('Error deleting trip:', err);
+    res.status(400).json({ message: 'Delete failed', error: err.message });
+  }
+};
+
+// I export all CRUD functions so they can be used in the routes file
+module.exports = { list, readOne, create, update, remove };

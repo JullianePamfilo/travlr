@@ -1,5 +1,6 @@
 // app_api/models/trips.js
 // I define the Trip model schema used by the Travlr API.
+// This version aligns with the controller that references mongoose.model('trips').
 
 const mongoose = require('mongoose');
 
@@ -43,10 +44,12 @@ const tripSchema = new mongoose.Schema({
     required: true,
     trim: true
   },
+  // I define price details using a subdocument schema.
   perPerson: {
     type: priceSchema,
     required: true
   },
+  // I define trip start and end dates using a nested date range schema.
   dates: {
     type: dateRangeSchema,
     required: true,
@@ -74,4 +77,5 @@ const tripSchema = new mongoose.Schema({
 // I add an index to help queries by resort and start date run faster.
 tripSchema.index({ resort: 1, 'dates.start': 1 });
 
-module.exports = mongoose.model('Trip', tripSchema);
+//I register this schema as 'trips' to match what my controller expects.
+mongoose.model('trips', tripSchema);
