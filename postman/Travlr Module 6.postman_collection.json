@@ -1,0 +1,131 @@
+{
+  "info": {
+    "name": "Travlr API - Module 6",
+    "_postman_id": "c8a4c5da-6c2b-4d7c-a6f0-1234567890ab",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET all trips",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/trips",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "trips"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET trip by id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/trips/{{tripid}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "trips",
+            "{{tripid}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST create trip",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"NEW100\",\n  \"name\": \"Module 6 QA Trip\",\n  \"length\": \"5 nights\",\n  \"start\": \"2026-01-10T00:00:00.000Z\",\n  \"resort\": \"Snowbird\",\n  \"perPerson\": 999.99,\n  \"image\": \"\",\n  \"description\": \"Added from Postman for Module 6 test\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/trips",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "trips"
+          ]
+        }
+      }
+    },
+    {
+      "name": "PUT update trip",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated Module 6 Trip\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/trips/{{tripid}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "trips",
+            "{{tripid}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "DELETE trip",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/trips/{{tripid}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "trips",
+            "{{tripid}}"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "tripid",
+      "value": "REPLACE_WITH_ID"
+    }
+  ]
+}
