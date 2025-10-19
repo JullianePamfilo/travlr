@@ -1,0 +1,78 @@
+{{!-- app_server/views/travel/trips.hbs --}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>{{title}}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="stylesheet" href="/css/site.css"/>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin:0; color:#112f3b; }
+    header { background:#d9c29d; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; }
+    a { color:#2b7a78; text-decoration:none; }
+    .container { padding:16px; max-width:1100px; margin:0 auto; }
+    .bar { display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap; margin-bottom:16px; }
+    .field { display:flex; flex-direction:column; }
+    input, select { padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; min-width:120px; }
+    .btn { padding:9px 12px; border-radius:8px; border:0; background:#2b7a78; color:#fff; font-weight:700; cursor:pointer; }
+    .btn.ghost { background:#eef2f7; color:#0f6a60; }
+    .muted { color:#667; font-size:13px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+    .card { background:#fff; border-radius:12px; padding:16px; box-shadow:0 4px 10px rgba(0,0,0,.08); }
+    .title { margin:0 0 6px 0; font-weight:800; color:#0f6a60; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong style="color:#2b7a78;">Travlr Getaways</strong>
+    <nav>
+      <a href="/travel">Travel</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2 style="margin-top:0;">Explore Trips</h2>
+
+    <form class="bar" method="get" action="/travel">
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category" name="category">
+          {{#each categories}}
+            <option value="{{this}}" {{#if (eq ../filters.category this)}}selected{{/if}}>{{this}}</option>
+          {{/each}}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="minPrice">Min price ($)</label>
+        <input type="number" id="minPrice" name="minPrice" min="0" value="{{filters.minPrice}}" />
+      </div>
+
+      <div class="field">
+        <label for="maxPrice">Max price ($)</label>
+        <input type="number" id="maxPrice" name="maxPrice" min="0" value="{{filters.maxPrice}}" />
+      </div>
+
+      <button class="btn" type="submit">Apply</button>
+      <a class="btn ghost" href="/travel">Clear</a>
+    </form>
+
+    <p class="muted">{{count}} trip{{#unless (eq count 1)}}s{{/unless}} found.</p>
+
+    <section class="grid">
+      {{#each trips}}
+        <article class="card">
+          <h3 class="title">{{name}}</h3>
+          <p><strong>Duration:</strong> {{length}} days</p>
+          <p><strong>Price:</strong> ${{price}}</p>
+          <p>{{description}}</p>
+          <p class="muted">Code: {{code}} {{#if category}}• {{category}}{{/if}}</p>
+        </article>
+      {{/each}}
+      {{#unless trips.length}}
+        <p class="muted">No trips match your filters.</p>
+      {{/unless}}
+    </section>
+  </main>
+</body>
+</html>

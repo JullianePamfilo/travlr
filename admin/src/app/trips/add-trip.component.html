@@ -1,0 +1,47 @@
+<!-- src/app/trips/add-trip.component.html -->
+<div class="panel">
+    <h2 style="margin-top:0;">Add Trip</h2>
+  
+    <div *ngIf="error" class="error">{{ error }}</div>
+  
+    <form (ngSubmit)="submit()" #f="ngForm">
+      <div class="row">
+        <div class="field">
+          <label for="code">Code*</label>
+          <input id="code" name="code" [(ngModel)]="model.code" required placeholder="e.g., B0201" />
+        </div>
+        <div class="field">
+          <label for="name">Name*</label>
+          <input id="name" name="name" [(ngModel)]="model.name" required placeholder="Beach Escape" />
+        </div>
+      </div>
+  
+      <div class="row">
+        <div class="field">
+          <label for="length">Length (days)*</label>
+          <input id="length" name="length" type="number" min="1" [(ngModel)]="model.length" required />
+        </div>
+        <div class="field">
+          <label for="price">Price (USD)*</label>
+          <input id="price" name="price" type="number" min="0" [(ngModel)]="model.price" required />
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" name="category" [(ngModel)]="model.category">
+            <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+          </select>
+        </div>
+      </div>
+  
+      <div class="field">
+        <label for="description">Description*</label>
+        <textarea id="description" name="description" [(ngModel)]="model.description" required></textarea>
+      </div>
+  
+      <div class="actions">
+        <button type="button" class="btn ghost" routerLink="/trips">Cancel</button>
+        <button type="submit" class="btn primary" [disabled]="saving">{{ saving ? 'Saving…' : 'Save Trip' }}</button>
+      </div>
+    </form>
+  </div>
+  

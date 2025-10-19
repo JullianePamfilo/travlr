@@ -1,16 +1,11 @@
 // app_server/routes/travel.js
-// I define URLs and wire them to controllers (the "R" in MVC).
+// I expose the public /travel page that shows trips and lets visitors filter by price/category.
 
 const express = require('express');
 const router = express.Router();
 const ctrl = require('../controllers/travel');
 
-// I like landing people on the dynamic page.
-router.get('/', (req, res) => res.redirect('/trips'));
+router.get('/travel', ctrl.listTrips);
 
-// Dynamic pages
-router.get('/trips', ctrl.tripsList);
-router.get('/about', ctrl.aboutPage);
-router.get('/contact', ctrl.contactPage);
-
+// I can add other marketing/static pages here later if needed.
 module.exports = router;
